@@ -35,6 +35,9 @@ class HeartRateActivity : AppCompatActivity() {
 
             if (firestoreHelper.insertHeartRate(username.toString(), heartRate)) {
                 Toast.makeText(this, "Heart Rate Saved", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, MainActivity::class.java)
+                startActivity(intent)
+                finish()
             } else {
                 Toast.makeText(this, "Failed to save data", Toast.LENGTH_SHORT).show()
             }
