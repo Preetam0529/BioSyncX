@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "426161500382",
+    "project_id": "biosyncx",
+    "storage_bucket": "biosyncx.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:426161500382:android:7546b5b87edbd0bd94124f",
+        "android_client_info": {
+          "package_name": "com.example.biosyncx"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5yfzKJtJlf7I8AuQh5U-RsPEi-vjA9D0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
