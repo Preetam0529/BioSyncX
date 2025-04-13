@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
         val appBarConfiguration = AppBarConfiguration(
             setOf(
                 R.id.navigation_user_info, R.id.navigation_prescriptions,
-                R.id.navigation_diet, R.id.navigation_profile
+                R.id.navigation_diagnosis, R.id.navigation_profile
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)

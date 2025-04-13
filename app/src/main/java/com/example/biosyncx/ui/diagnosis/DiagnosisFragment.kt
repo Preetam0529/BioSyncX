@@ -1,4 +1,4 @@
-package com.example.biosyncx.ui.diet
+package com.example.biosyncx.ui.diagnosis
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,11 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.example.biosyncx.databinding.FragmentDietBinding
+import com.example.biosyncx.databinding.FragmentDiagnosisBinding
 
-class DietFragment : Fragment() {
+class DiagnosisFragment : Fragment() {
 
-    private var _binding: FragmentDietBinding? = null
+    private var _binding: FragmentDiagnosisBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -23,15 +23,12 @@ class DietFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         val notificationsViewModel =
-            ViewModelProvider(this).get(DietViewModel::class.java)
+            ViewModelProvider(this).get(DiagnosisViewModel::class.java)
 
-        _binding = FragmentDietBinding.inflate(inflater, container, false)
+        _binding = FragmentDiagnosisBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
-        val textView: TextView = binding.textNotifications
-        notificationsViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
+
         return root
     }
 

@@ -12,9 +12,9 @@
         android:title="Prescriptions" />
 
     <item
-        android:id="@+id/navigation_diet"
-        android:icon="@drawable/ic_diet"
-        android:title="Diet" />
+        android:id="@+id/navigation_diagnosis"
+        android:icon="@drawable/ic_diagnosis"
+        android:title="Diagnosis" />
 
     <item
         android:id="@+id/navigation_profile"

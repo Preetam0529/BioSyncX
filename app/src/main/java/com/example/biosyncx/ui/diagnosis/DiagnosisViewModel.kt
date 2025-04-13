@@ -1,10 +1,10 @@
-package com.example.biosyncx.ui.diet
+package com.example.biosyncx.ui.diagnosis
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
-class DietViewModel : ViewModel() {
+class DiagnosisViewModel : ViewModel() {
 
     private val _text = MutableLiveData<String>().apply {
         value = "This is notifications Fragment"
