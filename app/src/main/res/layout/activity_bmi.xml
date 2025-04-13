@@ -35,7 +35,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/spinner_background"
-        android:hint="Enter Height (in m)"
+        android:hint="Enter Height (in cm)"
         android:inputType="numberDecimal"
         android:padding="14dp"
         android:textColorHint="#555555"

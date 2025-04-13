@@ -3,8 +3,7 @@ package com.example.biosyncx.ui.user_info
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.RadioButton
-import android.widget.RadioGroup
+import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.biosyncx.FirestoreHelper
@@ -23,21 +22,13 @@ class CholesterolActivity : AppCompatActivity() {
 
         firestoreHelper = FirestoreHelper(this)
 
-        val submitButton: Button = findViewById(R.id.submitBP)
-        val bpStatusOptions: RadioGroup = findViewById(R.id.bpStatusOptions)
+        val submitButton: Button = findViewById(R.id.submitCholesterol)
+        val cholesterolInput = findViewById<EditText>(R.id.cholesterolInput)
 
         submitButton.setOnClickListener {
-            val selectedId = bpStatusOptions.checkedRadioButtonId
+            val colInput = cholesterolInput.text.toString().trim()
 
-            if (selectedId == -1) {
-                Toast.makeText(this, "Please select a cholesterol status", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            val selectedButton: RadioButton = findViewById(selectedId)
-            val cholesterolStatus = selectedButton.text.toString()
-
-            if (firestoreHelper.insertCholesterol(username.toString(), cholesterolStatus)) {
+            if (firestoreHelper.insertCholesterol(username.toString(), colInput)) {
                 Toast.makeText(this, "Cholesterol Level Saved", Toast.LENGTH_SHORT).show()
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)

@@ -49,14 +49,24 @@
         android:layout_marginTop="8dp">
 
         <RadioButton
+            android:id="@+id/bpSedentary"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/custom_radio_button"
+            android:padding="8dp"
+            android:text="Sedentary"
+            android:textSize="18sp" />
+
+        <RadioButton
             android:id="@+id/bpLow"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
-            android:text="Active"
             android:layout_marginTop="20dp"
-            android:textSize="18sp"
             android:background="@drawable/custom_radio_button"
-            android:padding="8dp" />
+            android:padding="8dp"
+            android:text="Low"
+            android:textSize="18sp" />
 
         <RadioButton
             android:id="@+id/bpModerate"
@@ -72,7 +82,7 @@
             android:id="@+id/bpHigh"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
-            android:text="Sedentary"
+            android:text="High"
             android:background="@drawable/custom_radio_button"
             android:layout_marginTop="15dp"
             android:textSize="18sp"

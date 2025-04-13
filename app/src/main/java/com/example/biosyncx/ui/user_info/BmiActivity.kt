@@ -63,10 +63,12 @@ class BmiActivity : AppCompatActivity() {
             return
         }
 
-        // Calculate BMI
-        val bmi = weight / (height * height)
+        // BMI Calculation
+        val height_m = height/100
+        val bmiRaw = weight / (height_m * height_m)
 
-        // Display BMI Result
+        val bmi = Math.round(bmiRaw * 100) / 100.0
+
         bmiResult.text = String.format("%.2f", bmi)
     }
 
