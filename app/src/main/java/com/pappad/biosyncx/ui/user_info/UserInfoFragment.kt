@@ -58,7 +58,7 @@ class UserInfoFragment : Fragment() {
             startActivity(Intent(requireContext(), PhysicalActivityActivity::class.java))
         }
 
-        binding.getMyDiagnosis.setOnClickListener {
+        binding.predictButton.setOnClickListener {
             val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
             navView.selectedItemId = R.id.navigation_diagnosis
         }
