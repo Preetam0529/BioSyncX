@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.biosyncx"
+    namespace = "com.pappad.biosyncx"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.biosyncx"
+        applicationId = "com.pappad.biosyncx"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
