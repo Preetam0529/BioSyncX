@@ -1,239 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
+    android:padding="10dp"
     android:background="@drawable/app_background">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/title_label"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:paddingBottom="8dp"
+        android:text="Pre-existing Conditions"
+        android:textColor="@color/black"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Title -->
-        <TextView
-            android:id="@+id/title_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pre-existing Conditions"
-            android:layout_gravity="center"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            android:paddingBottom="16dp" />
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/title_label"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <RadioGroup
-            android:id="@+id/radioGroupConditions"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-
-        <!-- Health Condition Checkboxes -->
-            <RadioButton
-                android:id="@+id/radio_none"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="None"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_arthritis"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Arthritis"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_asthma"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Asthma"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_atrial_fibrillation"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Atrial Fibrillation"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_copd"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="COPD"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_diabetes"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Diabetes"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_gout"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Gout"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_heart_disease"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Heart Disease"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_hypercholesterolemia"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Hypercholesterolemia"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_hypertension"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Hypertension"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_kidney_disease"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Kidney Disease"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_liver_disease"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Liver Disease"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_metabolic_syndrome"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Metabolic Syndrome"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_migraine"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Migraine"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_obstructive_sleep_apnea"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Obstructive Sleep Apnea"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_peripheral_neuropathy"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Peripheral Neuropathy"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_prediabetes"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Prediabetes"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_sleep_apnea"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Sleep Apnea"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-            <RadioButton
-                android:id="@+id/radio_thyroid_disorder"
-                android:layout_width="330dp"
-                android:layout_height="wrap_content"
-                android:text="Thyroid Disorder"
-                android:textSize="20sp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/custom_radio_button"
-                android:layoutDirection="rtl"/>
-
-        </RadioGroup>
-
-        <!-- Submit Button -->
-        <Button
-            android:id="@+id/submit_button"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Submit"
-            android:layout_marginTop="24dp"
-            android:textColor="@android:color/white"
-            android:textSize="18sp"
-            android:background="@drawable/rounded_button"/>
+            android:orientation="vertical"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp">
 
-    </LinearLayout>
+            <RadioGroup
+                android:id="@+id/radioGroupConditions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
 
-</ScrollView>
+
+                <RadioButton
+                    android:id="@+id/radio_none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="None"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_asthma"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Asthma"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_copd"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="COPD"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_diabetes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Diabetes"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_epilepsy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Epilepsy"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_gallstones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Gallstones"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_hepatitis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Hepatitis"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_hiv_aids"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="HIV/AIDS"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_hypertension"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Hypertension"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_kidney_disease"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Kidney Disease"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_lupus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Lupus"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_obesity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Obesity"
+                    android:textSize="20sp" />
+
+                <RadioButton
+                    android:id="@+id/radio_stroke"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/custom_radio_button"
+                    android:layoutDirection="rtl"
+                    android:text="Stroke"
+                    android:textSize="20sp" />
+
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/submit_button"
+                android:layout_width="350dp"
+                android:layout_height="wrap_content"
+                android:text="Submit"
+                android:textSize="20sp"
+                android:textColor="@android:color/white"
+                android:background="@drawable/rounded_button"
+                android:layout_gravity="center"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="50dp"/>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

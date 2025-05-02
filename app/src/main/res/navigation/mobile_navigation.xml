@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/navigation_user_info"
-        android:name="com.pappad.biosyncx.ui.userinfo.UserInfoFragment"
+        android:name="com.pappad.biosyncx.ui.user_info.UserInfoFragment"
         android:label="User Info"
         tools:layout="@layout/fragment_user_info" />
 

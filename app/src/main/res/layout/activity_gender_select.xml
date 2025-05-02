@@ -1,64 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/genderSelectionLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="20dp"
-    android:gravity="center"
     android:background="@drawable/app_background"
     tools:context=".ui.user_info.GenderSelectActivity">
 
-    <!-- Title -->
-
-    <!-- Gender Selection Buttons -->
     <TextView
         android:id="@+id/genderTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="100dp"
+        android:layout_marginTop="200dp"
         android:text="Select Your Gender"
         android:textColor="#333333"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <LinearLayout
-        android:id="@+id/genderButtonsLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center">
+    <ImageButton
+        android:id="@+id/femaleButton"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="90dp"
+        android:background="@drawable/button_background"
+        android:contentDescription="Female"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_female"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/maleButton"
+        app:layout_constraintTop_toBottomOf="@id/genderTitle" />
 
-        <!-- Male Button -->
-        <ImageButton
-            android:id="@+id/maleButton"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/icon_male"
-            android:contentDescription="Male"
-            android:background="@drawable/button_background"
-            android:layout_marginEnd="20dp"
-            android:scaleType="fitCenter"/>
+    <ImageButton
+        android:id="@+id/maleButton"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="90dp"
+        android:background="@drawable/button_background"
+        android:contentDescription="Male"
+        android:scaleType="fitCenter"
+        android:src="@drawable/icon_male"
+        app:layout_constraintEnd_toStartOf="@id/femaleButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/genderTitle" />
 
-        <!-- Female Button -->
-        <ImageButton
-            android:id="@+id/femaleButton"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:src="@drawable/icon_female"
-            android:contentDescription="Female"
-            android:background="@drawable/button_background"
-            android:scaleType="fitCenter"/>
-    </LinearLayout>
-
-
-
-
-
-
-
-
-
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,8 +3,7 @@ package com.pappad.biosyncx.ui.user_info
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.RadioButton
-import android.widget.RadioGroup
+import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.FirestoreHelper
@@ -23,27 +22,35 @@ class BloodPressureActivity : AppCompatActivity() {
 
         firestoreHelper = FirestoreHelper(this)
 
-        val bpStatusOptions = findViewById<RadioGroup>(R.id.bpStatusOptions)
+        val systolicInput = findViewById<EditText>(R.id.systolicInput)
+        val diastolicInput = findViewById<EditText>(R.id.diastolicInput)
         val submitButton = findViewById<Button>(R.id.submitBP)
 
         submitButton.setOnClickListener {
-            val selectedId = bpStatusOptions.checkedRadioButtonId
+            val systolicText = systolicInput.text.toString()
+            val diastolicText = diastolicInput.text.toString()
 
-            if (selectedId == -1) {
-                Toast.makeText(this, "Please select your BP status!", Toast.LENGTH_SHORT).show()
+            if (systolicText.isEmpty() || diastolicText.isEmpty()) {
+                Toast.makeText(this, "Please enter both systolic and diastolic values", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val systolic = systolicText.toIntOrNull()
+            val diastolic = diastolicText.toIntOrNull()
+
+            if (systolic == null || diastolic == null) {
+                Toast.makeText(this, "Invalid input. Please enter numeric values.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val isSuccess = firestoreHelper.insertBloodPressure(username.toString(), systolic, diastolic)
+
+            if (isSuccess) {
+                Toast.makeText(this, "Blood Pressure saved successfully!", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, MainActivity::class.java))
+                finish()
             } else {
-                val selectedBP = findViewById<RadioButton>(selectedId).text.toString()
-
-                val isSuccess = firestoreHelper.insertBloodPressure(username.toString(), selectedBP)
-
-                if (isSuccess) {
-                    Toast.makeText(this, "Blood Pressure status saved successfully!", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
-                    finish()
-                } else {
-                    Toast.makeText(this, "Failed to save data", Toast.LENGTH_SHORT).show()
-                }
+                Toast.makeText(this, "Failed to save blood pressure", Toast.LENGTH_SHORT).show()
             }
         }
     }

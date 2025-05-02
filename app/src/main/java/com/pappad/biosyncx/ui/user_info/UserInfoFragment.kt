@@ -1,4 +1,4 @@
-package com.pappad.biosyncx.ui.userinfo
+package com.pappad.biosyncx.ui.user_info
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.databinding.FragmentUserInfoBinding
-import com.pappad.biosyncx.ui.user_info.*
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class UserInfoFragment : Fragment() {
@@ -56,6 +55,14 @@ class UserInfoFragment : Fragment() {
 
         binding.cardPhysicalActivity.setOnClickListener {
             startActivity(Intent(requireContext(), PhysicalActivityActivity::class.java))
+        }
+
+        binding.cardRI.setOnClickListener {
+            startActivity(Intent(requireContext(), RespiratoryIssuesActivity::class.java))
+        }
+
+        binding.cardFD.setOnClickListener {
+            startActivity(Intent(requireContext(), FatigueActivity::class.java))
         }
 
         binding.predictButton.setOnClickListener {

@@ -629,19 +629,11 @@ class FirestoreHelper(context: Context) {
     }
 
     // Insert specific data functions for each activity
-    fun insertBloodPressure(username: String, bp: String): Boolean {
-        val parts = bp.split("/")
-
+    fun insertBloodPressure(username: String, systolic: Int, diastolic: Int): Boolean {
         // Use HashMap instead of mapOf to avoid the Pair<K,V> issue
         val vitalData = HashMap<String, Any>()
-
-        if (parts.size == 2) {
-            vitalData["systolic"] = parts[0].trim().toIntOrNull() ?: 0
-            vitalData["diastolic"] = parts[1].trim().toIntOrNull() ?: 0
-        } else {
-            vitalData["value"] = bp
-        }
-
+        vitalData["systolic"] = systolic
+        vitalData["diastolic"] = diastolic
         return insertVitalData(username, "bloodPressure", vitalData)
     }
 

@@ -2,10 +2,7 @@ package com.pappad.biosyncx.ui.user_info
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.RadioButton
-import android.widget.RadioGroup
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.FirestoreHelper
 import com.pappad.biosyncx.R
@@ -22,24 +19,26 @@ class StressLevelActivity : AppCompatActivity() {
 
         firestoreHelper = FirestoreHelper(this)
 
-        val bpStatusOptions: RadioGroup = findViewById(R.id.bpStatusOptions)
-        val submitButton: Button = findViewById(R.id.submitBP)
+        val stressLevelSpinner: Spinner = findViewById(R.id.stressLevelSpinner)
+        val submitButton: Button = findViewById(R.id.submitSL)
+
+        // Set up Spinner options (1 to 7)
+        val options = listOf("--Select--") + (1..7).map { it.toString() }
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, options)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        stressLevelSpinner.adapter = adapter
 
         submitButton.setOnClickListener {
-            val selectedId = bpStatusOptions.checkedRadioButtonId
+            val selectedStressLevel = stressLevelSpinner.selectedItem?.toString()
 
-            if (selectedId == -1) {
+            if (selectedStressLevel.isNullOrEmpty()) {
                 Toast.makeText(this, "Please select your stress level!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val selectedButton: RadioButton = findViewById(selectedId)
-            val stressLevel = selectedButton.text.toString()
-
-            if (firestoreHelper.insertUserData(username.toString(), "stress_level", stressLevel)) {
+            if (firestoreHelper.insertUserData(username.toString(), "stress_level", selectedStressLevel)) {
                 Toast.makeText(this, "Stress Level Saved", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, SmokeDrinkActivity::class.java)
-                startActivity(intent)
+                startActivity(Intent(this, SmokeDrinkActivity::class.java))
                 finish()
             } else {
                 Toast.makeText(this, "Failed to save data", Toast.LENGTH_SHORT).show()
