@@ -161,6 +161,16 @@
             android:name=".ui.user_info.PhysicalActivityActivity"
             android:exported="true">
         </activity>
+
+        <activity
+            android:name=".ui.user_info.RespiratoryIssuesActivity"
+            android:exported="true">
+        </activity>
+
+        <activity
+            android:name=".ui.user_info.FatigueActivity"
+            android:exported="true">
+        </activity>
     </application>
 
 </manifest>
