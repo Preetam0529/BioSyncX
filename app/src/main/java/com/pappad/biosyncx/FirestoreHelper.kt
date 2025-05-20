@@ -265,10 +265,6 @@ class FirestoreHelper(context: Context) {
         return insertVitalData(username, "dizziness",vitalData)
     }
 
-
-
-
-
     fun insertPhysicalActivity(username: String, pa: String): Boolean {
         val vitalData = HashMap<String, Any>()
         vitalData["value"] = pa
@@ -333,7 +329,8 @@ class FirestoreHelper(context: Context) {
 
         // Determine if this is a vital or basic info
         return when (column) {
-            "bp", "bs", "bt", "cholesterol", "hr", "os", "physical_activity", "sleep_hours", "shortbreath", "cough", "chestpain", "fatigue", "dizziness" -> {
+            "bp", "bs", "bt", "cholesterol", "hr", "os", "physical_activity", "sleep_hours",
+            "shortbreath", "cough", "chestpain", "fatigue", "dizziness" -> {
                 val vitalType = when (column) {
                     "bp" -> "bloodPressure"
                     "bs" -> "bloodSugar"

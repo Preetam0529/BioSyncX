@@ -387,7 +387,8 @@
                         android:layout_marginTop="8dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fatigue and Dizziness"
+                        android:text="Fatigue &amp; Dizziness"
+                        android:textAlignment="center"
                         android:textSize="14sp"
                         android:textColor="#37474F"
                         android:textStyle="bold"/>
@@ -404,6 +405,6 @@
             android:background="@drawable/rounded_button"
             android:layout_marginTop="80dp"
             android:layout_centerInParent="true"/>
-        
+
     </LinearLayout>
 </ScrollView>
