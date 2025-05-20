@@ -2,6 +2,7 @@ package com.pappad.biosyncx.ui.user_info
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -74,22 +75,45 @@ class UserInfoFragment : Fragment() {
             startActivity(Intent(requireContext(), FatigueActivity::class.java))
         }
 
+//        binding.predictButton.setOnClickListener {
+//            val userName = username ?: "defaultUsername"
+//            val apiKey = BuildConfig.API_KEY
+//
+//            ApiClient.fetchPrediction(userName, apiKey) { response ->
+//                if (response != null) {
+//                    sharedViewModel.setApiResponse(response)  // Store response here
+//
+//                    // Navigate to DiagnosisFragment
+//                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+//                    navView.selectedItemId = R.id.navigation_diagnosis
+//                } else {
+//                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
+//                }
+//            }
+//        }
+
+
         binding.predictButton.setOnClickListener {
             val userName = username ?: "defaultUsername"
             val apiKey = BuildConfig.API_KEY
 
             ApiClient.fetchPrediction(userName, apiKey) { response ->
                 if (response != null) {
-                    sharedViewModel.setApiResponse(response)  // Store response here
+                    sharedViewModel.setApiResponse(response)
 
-                    // Navigate to DiagnosisFragment
-                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-                    navView.selectedItemId = R.id.navigation_diagnosis
+                    try {
+                        val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                        navView.selectedItemId = R.id.navigation_diagnosis
+                    } catch (e: Exception) {
+                        Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    }
+
                 } else {
                     Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                 }
             }
         }
+
     }
 
     override fun onDestroyView() {

@@ -24,8 +24,8 @@ class DietTypeActivity : AppCompatActivity() {
         val buttonNonVeg = findViewById<MaterialButton>(R.id.button_non_veg)
         val buttonVegan = findViewById<MaterialButton>(R.id.button_vegan)
 
-        buttonVeg.setOnClickListener { saveDietType("Veg") }
-        buttonNonVeg.setOnClickListener { saveDietType("Non-Veg") }
+        buttonVeg.setOnClickListener { saveDietType("Vegetarian") }
+        buttonNonVeg.setOnClickListener { saveDietType("Non-Vegetarian") }
         buttonVegan.setOnClickListener { saveDietType("Vegan") }
     }
 

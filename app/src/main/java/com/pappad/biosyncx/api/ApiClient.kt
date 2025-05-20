@@ -1,6 +1,7 @@
 package com.pappad.biosyncx.api
 
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -12,18 +13,23 @@ import retrofit2.http.Path
 
 object ApiClient {
 
-    // Retrofit Interface
     interface ApiService {
         @POST("api/predict/{username}")
         fun getPrediction(
             @Path("username") username: String,
-            @Header("x-api-key") apiKey: String
+            @Header("X-API-Key") apiKey: String
         ): Call<ApiResponse>
     }
 
-    private const val BASE_URL = "http://15.207.247.120:5000"
+    private const val BASE_URL = "http://15.207.247.120:5000/"
 
-    private val okHttpClient = OkHttpClient.Builder().build()
+    private val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
+    private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .build()
 
     private val retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
@@ -33,21 +39,19 @@ object ApiClient {
 
     private val api = retrofit.create(ApiService::class.java)
 
-    // Call this method to perform the request
     fun fetchPrediction(username: String, apiKey: String, callback: (ApiResponse?) -> Unit) {
         val call = api.getPrediction(username, apiKey)
 
         call.enqueue(object : Callback<ApiResponse> {
             override fun onResponse(call: Call<ApiResponse>, response: Response<ApiResponse>) {
                 if (response.isSuccessful) {
-                    callback(response.body())  // Pass the successful response
+                    callback(response.body())
                 } else {
-                    callback(null)             // Pass null on failure
+                    callback(null)
                 }
             }
-
             override fun onFailure(call: Call<ApiResponse>, t: Throwable) {
-                callback(null)                 // Pass null on failure
+                callback(null)
             }
         })
     }
