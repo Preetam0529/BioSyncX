@@ -39,6 +39,7 @@
 
 package com.pappad.biosyncx.ui.diagnosis
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -48,7 +49,6 @@ import androidx.fragment.app.activityViewModels
 import com.pappad.biosyncx.api.ApiResponse
 import com.pappad.biosyncx.databinding.FragmentDiagnosisBinding
 import com.pappad.biosyncx.api.SharedViewModel
-
 
 class DiagnosisFragment : Fragment() {
 
@@ -72,6 +72,10 @@ class DiagnosisFragment : Fragment() {
             } else {
                 binding.resultTextView.text = "No prediction data available."
             }
+        }
+
+        binding.showDiet.setOnClickListener {
+            startActivity(Intent(requireContext(), ShowDietActivity::class.java))
         }
 
         return binding.root
