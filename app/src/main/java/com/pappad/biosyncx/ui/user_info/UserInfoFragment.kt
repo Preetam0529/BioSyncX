@@ -1,14 +1,17 @@
 package com.pappad.biosyncx.ui.user_info
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.databinding.FragmentUserInfoBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.pappad.biosyncx.FirestoreHelper
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
@@ -66,9 +69,40 @@ class UserInfoFragment : Fragment() {
         }
 
         binding.predictButton.setOnClickListener {
-            val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-            navView.selectedItemId = R.id.navigation_diagnosis
+            val sharedPrefs = requireContext().getSharedPreferences("biosyncx_prefs", Context.MODE_PRIVATE)
+            val username = sharedPrefs.getString("username", null)
+
+            if (username == null) {
+                Toast.makeText(requireContext(), "User not logged in", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val firestoreHelper = FirestoreHelper(requireContext())
+
+            firestoreHelper.getUserData(username) { values ->
+                if (values == null) {
+                    Toast.makeText(requireContext(), "Failed to fetch health data", Toast.LENGTH_SHORT).show()
+                    return@getUserData
+                }
+
+                // Check for required non-empty fields
+                val requiredKeys = listOf("bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours",
+                    "physical_activity", "fatigue", "shortbreath", "cough", "chestpain", "dizziness")
+
+                val missingFields = requiredKeys.filter { key ->
+                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
+                }
+
+                if (missingFields.isEmpty()) {
+                    // All fields present, navigate
+                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                    navView.selectedItemId = R.id.navigation_diagnosis
+                } else {
+                    Toast.makeText(requireContext(), "Please fill all health details before predicting.", Toast.LENGTH_LONG).show()
+                }
+            }
         }
+
     }
 
     override fun onDestroyView() {

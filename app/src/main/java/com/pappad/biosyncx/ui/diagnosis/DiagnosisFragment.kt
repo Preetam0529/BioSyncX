@@ -11,9 +11,6 @@ import com.pappad.biosyncx.databinding.FragmentDiagnosisBinding
 class DiagnosisFragment : Fragment() {
 
     private var _binding: FragmentDiagnosisBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
 
     override fun onCreateView(
@@ -21,12 +18,12 @@ class DiagnosisFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val notificationsViewModel =
-            ViewModelProvider(this).get(DiagnosisViewModel::class.java)
-
         _binding = FragmentDiagnosisBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
+        binding.showDiet.setOnClickListener {
+
+        }
 
         return root
     }

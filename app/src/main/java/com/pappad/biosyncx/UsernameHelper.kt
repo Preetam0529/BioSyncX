@@ -69,7 +69,7 @@ class UsernameHelper private constructor(context: Context) {
         // Global static variable to hold current username
         @JvmStatic
         var currentUsername: String? = null
-            private set
+            internal set
 
         @Volatile
         private var INSTANCE: UsernameHelper? = null
