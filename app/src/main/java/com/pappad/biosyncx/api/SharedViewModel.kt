@@ -7,10 +7,14 @@ import com.pappad.biosyncx.api.ApiResponse
 
 class SharedViewModel : ViewModel() {
 
-    private val _apiResponse = MutableLiveData<ApiResponse>()
-    val apiResponse: LiveData<ApiResponse> = _apiResponse
+    private val _apiResponse = MutableLiveData<ApiResponse?>()
+    val apiResponse: LiveData<ApiResponse?> = _apiResponse
 
     fun setApiResponse(response: ApiResponse) {
         _apiResponse.value = response
+    }
+
+    fun clearApiResponse() {
+        _apiResponse.value = null
     }
 }

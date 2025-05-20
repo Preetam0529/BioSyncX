@@ -97,19 +97,36 @@ class UserInfoFragment : Fragment() {
             val userName = username ?: "defaultUsername"
             val apiKey = BuildConfig.API_KEY
 
+            // Show loading state
+            binding.predictButton.isEnabled = false
+
+            // You can add a progress indicator here
+            // binding.progressBar.visibility = View.VISIBLE
+
+            Toast.makeText(requireContext(), "Making prediction...", Toast.LENGTH_SHORT).show()
+
             ApiClient.fetchPrediction(userName, apiKey) { response ->
-                if (response != null) {
-                    sharedViewModel.setApiResponse(response)
+                // Make sure we're on the UI thread
+                requireActivity().runOnUiThread {
+                    // Hide loading state
+                    binding.predictButton.isEnabled = true
+                    // binding.progressBar.visibility = View.GONE
 
-                    try {
-                        val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-                        navView.selectedItemId = R.id.navigation_diagnosis
-                    } catch (e: Exception) {
-                        Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    if (response != null) {
+                        Log.d("PredictionFragment", "API call successful, setting response")
+                        sharedViewModel.setApiResponse(response)
+
+                        try {
+                            val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                            navView.selectedItemId = R.id.navigation_diagnosis
+                        } catch (e: Exception) {
+                            Log.e("PredictionFragment", "Navigation failed", e)
+                            Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
+                        }
+                    } else {
+                        Log.e("PredictionFragment", "API call returned null response")
+                        Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                     }
-
-                } else {
-                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                 }
             }
         }
