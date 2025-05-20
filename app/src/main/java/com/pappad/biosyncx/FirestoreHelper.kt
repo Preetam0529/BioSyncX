@@ -141,6 +141,37 @@ class FirestoreHelper(context: Context) {
                                             values.put("stress", value)
                                         }
                                     }
+                                    "fatigue" -> {
+                                        val value = mostRecent?.get("value")?.toString()
+                                        if (value != null) {
+                                            values.put("fatigue", value)
+                                        }
+                                    }
+                                    "shortnessOfBreath" -> {
+                                        val value = mostRecent?.get("value")?.toString()
+                                        if (value != null) {
+                                            values.put("shortnessOfBreath", value)
+                                        }
+                                    }
+                                    "persistentCough" -> {
+                                        val value = mostRecent?.get("value")?.toString()
+                                        if (value != null) {
+                                            values.put("persistentCough", value)
+                                        }
+                                    }
+                                    "chestPain" -> {
+                                        val value = mostRecent?.get("value")?.toString()
+                                        if (value != null) {
+                                            values.put("chestPain", value)
+                                        }
+                                    }
+                                    "dizziness" -> {
+                                        val value = mostRecent?.get("value")?.toString()
+                                        if (value != null) {
+                                            values.put("dizziness", value)
+                                        }
+                                    }
+
                                 }
                             }
                         }

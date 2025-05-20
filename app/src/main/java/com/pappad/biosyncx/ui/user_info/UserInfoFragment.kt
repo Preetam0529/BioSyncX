@@ -93,34 +93,34 @@ class UserInfoFragment : Fragment() {
 //            }
 //        }
 
-        binding.predictButton.setOnClickListener {
-            val userName = username ?: "defaultUsername"
-            val apiKey = BuildConfig.API_KEY
-            val firestoreHelper = FirestoreHelper(requireContext())
-
-            firestoreHelper.getUserData(username.toString()) { values ->
-                if (values == null) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Failed to fetch health data",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    return@getUserData
-                }
-
-                // Check for required non-empty fields
-                val requiredKeys = listOf(
-                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
-                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
-                )
-
-                val missingFields = requiredKeys.filter { key ->
-                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
-                }
-
-
-            }
-        }
+//        binding.predictButton.setOnClickListener {
+//            val userName = username ?: "defaultUsername"
+//            val apiKey = BuildConfig.API_KEY
+//            val firestoreHelper = FirestoreHelper(requireContext())
+//
+//            firestoreHelper.getUserData(username.toString()) { values ->
+//                if (values == null) {
+//                    Toast.makeText(
+//                        requireContext(),
+//                        "Failed to fetch health data",
+//                        Toast.LENGTH_SHORT
+//                    ).show()
+//                    return@getUserData
+//                }
+//
+//                // Check for required non-empty fields
+//                val requiredKeys = listOf(
+//                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
+//                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
+//                )
+//
+//                val missingFields = requiredKeys.filter { key ->
+//                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
+//                }
+//
+//
+//            }
+//        }
 
 
         binding.predictButton.setOnClickListener {
@@ -129,7 +129,6 @@ class UserInfoFragment : Fragment() {
             val firestoreHelper = FirestoreHelper(requireContext())
             binding.predictButton.isEnabled = false
 
-
             firestoreHelper.getUserData(username.toString()) { values ->
                 if (values == null) {
                     Toast.makeText(
@@ -137,30 +136,24 @@ class UserInfoFragment : Fragment() {
                         "Failed to fetch health data",
                         Toast.LENGTH_SHORT
                     ).show()
+                    binding.predictButton.isEnabled = true
                     return@getUserData
                 }
 
-                // Check for required non-empty fields
                 val requiredKeys = listOf(
                     "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
-                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
+                    "fatigue", "shortnessOfBreath", "persistentCough", "chestPain", "dizziness"
                 )
 
                 val missingFields = requiredKeys.filter { key ->
                     !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
                 }
 
-                // You can add a progress indicator here
-                // binding.progressBar.visibility = View.VISIBLE
-
                 if (missingFields.isEmpty()) {
                     Toast.makeText(requireContext(), "Making prediction...", Toast.LENGTH_SHORT).show()
                     ApiClient.fetchPrediction(userName, apiKey) { response ->
-                        // Make sure we're on the UI thread
                         requireActivity().runOnUiThread {
-                            // Hide loading state
                             binding.predictButton.isEnabled = true
-                            // binding.progressBar.visibility = View.GONE
 
                             if (response != null) {
                                 Log.d("PredictionFragment", "API call successful, setting response")
@@ -180,10 +173,14 @@ class UserInfoFragment : Fragment() {
                         }
                     }
                 } else {
-                    Toast.makeText(requireContext(),"Please fill all health details before predicting.",Toast.LENGTH_LONG).show()
+                    binding.predictButton.isEnabled = true
+                    val message = "Missing fields: ${missingFields.joinToString(", ")}"
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+                    Log.w("PredictionFragment", message)
                 }
             }
         }
+
     }
 
     override fun onDestroyView() {
