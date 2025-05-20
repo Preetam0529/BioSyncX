@@ -16,6 +16,7 @@ import com.pappad.biosyncx.api.ApiClient
 import com.pappad.biosyncx.BuildConfig
 import com.pappad.biosyncx.api.SharedViewModel
 import androidx.fragment.app.activityViewModels
+import com.pappad.biosyncx.FirestoreHelper
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
@@ -92,45 +93,97 @@ class UserInfoFragment : Fragment() {
 //            }
 //        }
 
+        binding.predictButton.setOnClickListener {
+            val userName = username ?: "defaultUsername"
+            val apiKey = BuildConfig.API_KEY
+            val firestoreHelper = FirestoreHelper(requireContext())
+
+            firestoreHelper.getUserData(username.toString()) { values ->
+                if (values == null) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Failed to fetch health data",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@getUserData
+                }
+
+                // Check for required non-empty fields
+                val requiredKeys = listOf(
+                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
+                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
+                )
+
+                val missingFields = requiredKeys.filter { key ->
+                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
+                }
+
+
+            }
+        }
+
 
         binding.predictButton.setOnClickListener {
             val userName = username ?: "defaultUsername"
             val apiKey = BuildConfig.API_KEY
-
-            // Show loading state
+            val firestoreHelper = FirestoreHelper(requireContext())
             binding.predictButton.isEnabled = false
 
-            // You can add a progress indicator here
-            // binding.progressBar.visibility = View.VISIBLE
 
-            Toast.makeText(requireContext(), "Making prediction...", Toast.LENGTH_SHORT).show()
+            firestoreHelper.getUserData(username.toString()) { values ->
+                if (values == null) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Failed to fetch health data",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@getUserData
+                }
 
-            ApiClient.fetchPrediction(userName, apiKey) { response ->
-                // Make sure we're on the UI thread
-                requireActivity().runOnUiThread {
-                    // Hide loading state
-                    binding.predictButton.isEnabled = true
-                    // binding.progressBar.visibility = View.GONE
+                // Check for required non-empty fields
+                val requiredKeys = listOf(
+                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
+                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
+                )
 
-                    if (response != null) {
-                        Log.d("PredictionFragment", "API call successful, setting response")
-                        sharedViewModel.setApiResponse(response)
+                val missingFields = requiredKeys.filter { key ->
+                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
+                }
 
-                        try {
-                            val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-                            navView.selectedItemId = R.id.navigation_diagnosis
-                        } catch (e: Exception) {
-                            Log.e("PredictionFragment", "Navigation failed", e)
-                            Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
+                // You can add a progress indicator here
+                // binding.progressBar.visibility = View.VISIBLE
+
+                if (missingFields.isEmpty()) {
+                    Toast.makeText(requireContext(), "Making prediction...", Toast.LENGTH_SHORT).show()
+                    ApiClient.fetchPrediction(userName, apiKey) { response ->
+                        // Make sure we're on the UI thread
+                        requireActivity().runOnUiThread {
+                            // Hide loading state
+                            binding.predictButton.isEnabled = true
+                            // binding.progressBar.visibility = View.GONE
+
+                            if (response != null) {
+                                Log.d("PredictionFragment", "API call successful, setting response")
+                                sharedViewModel.setApiResponse(response)
+
+                                try {
+                                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                                    navView.selectedItemId = R.id.navigation_diagnosis
+                                } catch (e: Exception) {
+                                    Log.e("PredictionFragment", "Navigation failed", e)
+                                    Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
+                                }
+                            } else {
+                                Log.e("PredictionFragment", "API call returned null response")
+                                Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
+                            }
                         }
-                    } else {
-                        Log.e("PredictionFragment", "API call returned null response")
-                        Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                     }
+                } else {
+                    Toast.makeText(requireContext(),"Please fill all health details before predicting.",Toast.LENGTH_LONG).show()
                 }
             }
         }
-
     }
 
     override fun onDestroyView() {
