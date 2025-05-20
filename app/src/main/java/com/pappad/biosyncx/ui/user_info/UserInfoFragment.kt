@@ -1,6 +1,5 @@
 package com.pappad.biosyncx.ui.user_info
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,11 +10,18 @@ import androidx.fragment.app.Fragment
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.databinding.FragmentUserInfoBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.pappad.biosyncx.FirestoreHelper
+import com.pappad.biosyncx.UsernameHelper
+import com.pappad.biosyncx.api.ApiClient
+import com.pappad.biosyncx.BuildConfig
+import com.pappad.biosyncx.api.SharedViewModel
+import androidx.fragment.app.activityViewModels
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
     private val binding get() = _binding!!
+    private val username = UsernameHelper.currentUsername
+    private val sharedViewModel: SharedViewModel by activityViewModels()
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -69,40 +75,21 @@ class UserInfoFragment : Fragment() {
         }
 
         binding.predictButton.setOnClickListener {
-            val sharedPrefs = requireContext().getSharedPreferences("biosyncx_prefs", Context.MODE_PRIVATE)
-            val username = sharedPrefs.getString("username", null)
+            val userName = username ?: "defaultUsername"
+            val apiKey = BuildConfig.API_KEY
 
-            if (username == null) {
-                Toast.makeText(requireContext(), "User not logged in", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+            ApiClient.fetchPrediction(userName, apiKey) { response ->
+                if (response != null) {
+                    sharedViewModel.setApiResponse(response)  // Store response here
 
-            val firestoreHelper = FirestoreHelper(requireContext())
-
-            firestoreHelper.getUserData(username) { values ->
-                if (values == null) {
-                    Toast.makeText(requireContext(), "Failed to fetch health data", Toast.LENGTH_SHORT).show()
-                    return@getUserData
-                }
-
-                // Check for required non-empty fields
-                val requiredKeys = listOf("bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours",
-                    "physical_activity", "fatigue", "shortbreath", "cough", "chestpain", "dizziness")
-
-                val missingFields = requiredKeys.filter { key ->
-                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
-                }
-
-                if (missingFields.isEmpty()) {
-                    // All fields present, navigate
+                    // Navigate to DiagnosisFragment
                     val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
                     navView.selectedItemId = R.id.navigation_diagnosis
                 } else {
-                    Toast.makeText(requireContext(), "Please fill all health details before predicting.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                 }
             }
         }
-
     }
 
     override fun onDestroyView() {
