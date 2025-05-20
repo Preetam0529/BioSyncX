@@ -73,4 +73,6 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
     implementation("androidx.activity:activity-ktx:1.8.0")
+
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }
