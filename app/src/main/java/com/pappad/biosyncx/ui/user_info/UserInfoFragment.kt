@@ -1,8 +1,8 @@
 package com.pappad.biosyncx.ui.user_info
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +16,6 @@ import com.pappad.biosyncx.api.ApiClient
 import com.pappad.biosyncx.BuildConfig
 import com.pappad.biosyncx.api.SharedViewModel
 import androidx.fragment.app.activityViewModels
-import com.pappad.biosyncx.FirestoreHelper
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
@@ -76,47 +75,62 @@ class UserInfoFragment : Fragment() {
             startActivity(Intent(requireContext(), FatigueActivity::class.java))
         }
 
+//        binding.predictButton.setOnClickListener {
+//            val userName = username ?: "defaultUsername"
+//            val apiKey = BuildConfig.API_KEY
+//
+//            ApiClient.fetchPrediction(userName, apiKey) { response ->
+//                if (response != null) {
+//                    sharedViewModel.setApiResponse(response)  // Store response here
+//
+//                    // Navigate to DiagnosisFragment
+//                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+//                    navView.selectedItemId = R.id.navigation_diagnosis
+//                } else {
+//                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
+//                }
+//            }
+//        }
+
+
         binding.predictButton.setOnClickListener {
             val userName = username ?: "defaultUsername"
             val apiKey = BuildConfig.API_KEY
-            val firestoreHelper = FirestoreHelper(requireContext())
 
-            firestoreHelper.getUserData(username.toString()) { values ->
-                if (values == null) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Failed to fetch health data",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    return@getUserData
-                }
+            // Show loading state
+            binding.predictButton.isEnabled = false
 
-                // Check for required non-empty fields
-                val requiredKeys = listOf(
-                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
-                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
-                )
+            // You can add a progress indicator here
+            // binding.progressBar.visibility = View.VISIBLE
 
-                val missingFields = requiredKeys.filter { key ->
-                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
-                }
+            Toast.makeText(requireContext(), "Making prediction...", Toast.LENGTH_SHORT).show()
 
-                if (missingFields.isEmpty()) {
-                    ApiClient.fetchPrediction(userName, apiKey) { response ->
-                        if (response != null) {
-                            sharedViewModel.setApiResponse(response)  // Store response here
+            ApiClient.fetchPrediction(userName, apiKey) { response ->
+                // Make sure we're on the UI thread
+                requireActivity().runOnUiThread {
+                    // Hide loading state
+                    binding.predictButton.isEnabled = true
+                    // binding.progressBar.visibility = View.GONE
 
+                    if (response != null) {
+                        Log.d("PredictionFragment", "API call successful, setting response")
+                        sharedViewModel.setApiResponse(response)
+
+                        try {
                             val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
                             navView.selectedItemId = R.id.navigation_diagnosis
-                        } else {
-                            Toast.makeText(requireContext(),"Prediction failed. Please try again.",Toast.LENGTH_SHORT).show()
+                        } catch (e: Exception) {
+                            Log.e("PredictionFragment", "Navigation failed", e)
+                            Toast.makeText(requireContext(), "Navigation failed: ${e.message}", Toast.LENGTH_LONG).show()
                         }
+                    } else {
+                        Log.e("PredictionFragment", "API call returned null response")
+                        Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
                     }
-                } else {
-                    Toast.makeText(requireContext(),"Please fill all health details before predicting.",Toast.LENGTH_LONG).show()
                 }
             }
         }
+
     }
 
     override fun onDestroyView() {
