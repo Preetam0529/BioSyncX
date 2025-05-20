@@ -5,14 +5,23 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.databinding.FragmentUserInfoBinding
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.pappad.biosyncx.UsernameHelper
+import com.pappad.biosyncx.api.ApiClient
+import com.pappad.biosyncx.BuildConfig
+import com.pappad.biosyncx.api.SharedViewModel
+import androidx.fragment.app.activityViewModels
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
     private val binding get() = _binding!!
+    private val username = UsernameHelper.currentUsername
+    private val sharedViewModel: SharedViewModel by activityViewModels()
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -66,8 +75,20 @@ class UserInfoFragment : Fragment() {
         }
 
         binding.predictButton.setOnClickListener {
-            val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-            navView.selectedItemId = R.id.navigation_diagnosis
+            val userName = username ?: "defaultUsername"
+            val apiKey = BuildConfig.API_KEY
+
+            ApiClient.fetchPrediction(userName, apiKey) { response ->
+                if (response != null) {
+                    sharedViewModel.setApiResponse(response)  // Store response here
+
+                    // Navigate to DiagnosisFragment
+                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                    navView.selectedItemId = R.id.navigation_diagnosis
+                } else {
+                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
