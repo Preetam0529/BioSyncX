@@ -1,5 +1,6 @@
 package com.pappad.biosyncx.ui.user_info
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -15,6 +16,7 @@ import com.pappad.biosyncx.api.ApiClient
 import com.pappad.biosyncx.BuildConfig
 import com.pappad.biosyncx.api.SharedViewModel
 import androidx.fragment.app.activityViewModels
+import com.pappad.biosyncx.FirestoreHelper
 
 class UserInfoFragment : Fragment() {
     private var _binding: FragmentUserInfoBinding? = null
@@ -77,16 +79,41 @@ class UserInfoFragment : Fragment() {
         binding.predictButton.setOnClickListener {
             val userName = username ?: "defaultUsername"
             val apiKey = BuildConfig.API_KEY
+            val firestoreHelper = FirestoreHelper(requireContext())
 
-            ApiClient.fetchPrediction(userName, apiKey) { response ->
-                if (response != null) {
-                    sharedViewModel.setApiResponse(response)  // Store response here
+            firestoreHelper.getUserData(username.toString()) { values ->
+                if (values == null) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Failed to fetch health data",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@getUserData
+                }
 
-                    // Navigate to DiagnosisFragment
-                    val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
-                    navView.selectedItemId = R.id.navigation_diagnosis
+                // Check for required non-empty fields
+                val requiredKeys = listOf(
+                    "bp", "hr", "bs", "cholesterol", "os", "bt", "sleep_hours", "physical_activity",
+                    "fatigue", "shortbreath", "cough", "chestpain", "dizziness"
+                )
+
+                val missingFields = requiredKeys.filter { key ->
+                    !values.containsKey(key) || values.getAsString(key).isNullOrBlank()
+                }
+
+                if (missingFields.isEmpty()) {
+                    ApiClient.fetchPrediction(userName, apiKey) { response ->
+                        if (response != null) {
+                            sharedViewModel.setApiResponse(response)  // Store response here
+
+                            val navView = requireActivity().findViewById<BottomNavigationView>(R.id.nav_view)
+                            navView.selectedItemId = R.id.navigation_diagnosis
+                        } else {
+                            Toast.makeText(requireContext(),"Prediction failed. Please try again.",Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 } else {
-                    Toast.makeText(requireContext(), "Prediction failed. Please try again.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(),"Please fill all health details before predicting.",Toast.LENGTH_LONG).show()
                 }
             }
         }
