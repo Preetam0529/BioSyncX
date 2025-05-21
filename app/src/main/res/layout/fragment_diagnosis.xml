@@ -8,28 +8,41 @@
     android:background="@drawable/app_background"
     tools:context=".ui.diagnosis.DiagnosisFragment">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="24dp">
+    <TextView
+        android:id="@+id/predictionTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="80dp"
+        android:text="Prediction Results"
+        android:textColor="@color/black"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
 
-        <TextView
-            android:id="@+id/resultTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Result will appear here"
-            android:textSize="20sp" />
-    </LinearLayout>
-
+    <TextView
+        android:id="@+id/resultTextView"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:text="Click on the 'Get My Diagnosis' button in the 'User Info' tab to get your results here."
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.394" />
 
     <Button
         android:id="@+id/showDiet"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Show Diet"
         android:background="@drawable/rounded_button"
+        android:text="Show Diet"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
