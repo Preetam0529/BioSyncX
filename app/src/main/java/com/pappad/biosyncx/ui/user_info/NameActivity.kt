@@ -1,17 +1,22 @@
 package com.pappad.biosyncx.ui.user_info
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
+import android.util.Base64
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.FirestoreHelper
+import com.pappad.biosyncx.MainActivity
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.UsernameHelper
+import java.io.ByteArrayOutputStream
 
 class NameActivity : AppCompatActivity() {
 
@@ -45,15 +50,25 @@ class NameActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val imageUriString = imageUri?.toString()
-            if (firestoreHelper.insertProfileData(username.toString(), fullName, imageUriString)) {
-                Toast.makeText(this, "Profile Saved", Toast.LENGTH_SHORT).show()
-                startActivity(Intent(this, AgeSelectActivity::class.java))
-                finish()
+            val drawable = imgProfile.drawable
+            if (drawable != null && drawable is BitmapDrawable) {
+                val bitmap = drawable.bitmap
+                val outputStream = ByteArrayOutputStream()
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
+                val imageBytes = outputStream.toByteArray()
+                val imageBase64 = Base64.encodeToString(imageBytes, Base64.DEFAULT)
+
+                firestoreHelper.insertProfileData(username!!, fullName, imageBase64)
             } else {
-                Toast.makeText(this, "Failed to save data", Toast.LENGTH_SHORT).show()
+                firestoreHelper.insertProfileData(username!!, fullName, null)
             }
+
+            Toast.makeText(this, "Profile Saved", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, AgeSelectActivity::class.java))
+            finish()
         }
+
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

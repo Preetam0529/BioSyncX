@@ -18,27 +18,28 @@
             android:gravity="center"
             android:layout_gravity="center"/>
 
-        <!-- Personal Information -->
+        <ImageView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:id="@+id/ivProfilePic"
+            android:layout_marginTop="30dp"
+            android:layout_gravity="center"/>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Personal Information"
             android:textColor="@color/black"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="20dp"
             android:textStyle="bold"
             android:textSize="20sp"
-            android:layout_gravity="center"/>
-
-        <ImageView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:id="@+id/ivProfilePic"
             android:layout_gravity="center"/>
 
         <TextView
             android:id="@+id/tvUsername"
             android:layout_width="300dp"
             android:layout_height="40dp"
+            android:layout_marginTop="10dp"
             android:textSize="18sp"
             android:layout_gravity="center"/>
 
@@ -92,6 +93,7 @@
             android:id="@+id/tvHeight"
             android:layout_width="300dp"
             android:layout_height="40dp"
+            android:layout_marginTop="10dp"
             android:textSize="18sp"
             android:layout_gravity="center"/>
 

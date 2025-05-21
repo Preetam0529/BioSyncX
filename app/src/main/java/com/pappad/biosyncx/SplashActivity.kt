@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.ui.prescriptions.PrescriptionsFragment
 import com.pappad.biosyncx.ui.user_info.AgeSelectActivity
 import com.pappad.biosyncx.ui.user_info.BloodPressureActivity
+import com.pappad.biosyncx.ui.user_info.NameActivity
 import com.pappad.biosyncx.ui.user_info.PreexistingConditionsActivity
 import com.pappad.biosyncx.ui.user_info.RecentIllnessActivity
 import com.pappad.biosyncx.ui.user_info.StressLevelActivity

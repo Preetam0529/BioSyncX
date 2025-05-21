@@ -37,10 +37,14 @@
         </activity>
 
         <activity
-            android:name=".ui.diagnosis.ShowDietActivity"
+            android:name=".ui.profile.FullScreenProfilePicActivity"
             android:exported="true">
         </activity>
 
+        <activity
+            android:name=".ui.diagnosis.ShowDietActivity"
+            android:exported="true">
+        </activity>
 
         <activity
             android:name=".ui.profile.ProfileActivity"

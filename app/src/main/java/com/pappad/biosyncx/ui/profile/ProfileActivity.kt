@@ -1,13 +1,16 @@
 package com.pappad.biosyncx.ui.profile
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.util.Base64
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.FirestoreHelper
 import com.pappad.biosyncx.R
+import androidx.core.graphics.scale
 
 class ProfileActivity : AppCompatActivity() {
 
@@ -31,19 +34,18 @@ class ProfileActivity : AppCompatActivity() {
 
         firestoreHelper.getUserData(username!!) { userData ->
             if (userData != null) {
-
-                firestoreHelper.getProfileImage(username!!) { result ->
-                    result.onSuccess { imageBytes ->
-                        if (imageBytes != null) {
-                            val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
-                            profileImageView.setImageBitmap(bitmap)
-                        } else {
-                            profileImageView.setImageResource(R.drawable.default_background_image)
-                        }
-                    }.onFailure { e ->
-                        Toast.makeText(this, "Failed to load profile image: ${e.message}", Toast.LENGTH_SHORT).show()
+                val imageBase64 = userData.getAsString("profile_image")
+                if (!imageBase64.isNullOrEmpty()) {
+                    try {
+                        val imageBytes = Base64.decode(imageBase64, Base64.DEFAULT)
+                        val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                            .scale(500, 500)
+                        profileImageView.setImageBitmap(bitmap)
+                    } catch (e: Exception) {
                         profileImageView.setImageResource(R.drawable.default_background_image)
                     }
+                } else {
+                    profileImageView.setImageResource(R.drawable.default_background_image)
                 }
 
                 fun safeText(value: String?) = value ?: "N/A"

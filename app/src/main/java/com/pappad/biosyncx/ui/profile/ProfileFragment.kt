@@ -3,6 +3,7 @@ package com.pappad.biosyncx.ui.profile
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Log
@@ -12,6 +13,8 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.google.firebase.firestore.FirebaseFirestore
 import com.pappad.biosyncx.FirestoreHelper
@@ -19,6 +22,7 @@ import com.pappad.biosyncx.LoginActivity
 import com.pappad.biosyncx.R
 import com.pappad.biosyncx.databinding.FragmentProfileBinding
 import com.pappad.biosyncx.UsernameHelper
+import androidx.core.graphics.scale
 
 class ProfileFragment : Fragment() {
 
@@ -28,6 +32,10 @@ class ProfileFragment : Fragment() {
     private lateinit var firestoreHelper: FirestoreHelper
     private val db by lazy { FirebaseFirestore.getInstance() }
     private val username get() = UsernameHelper.currentUsername
+
+    private val REQUEST_CODE_FULLSCREEN_IMAGE = 1001
+    private var lastLoadedImageBase64: String? = null
+
 
     private lateinit var progressBar: ProgressBar
 
@@ -72,6 +80,24 @@ class ProfileFragment : Fragment() {
             showDeleteAccountDialog()
         }
 
+        val fullscreenPicLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == AppCompatActivity.RESULT_OK) {
+                val updated = result.data?.getBooleanExtra("profile_image_updated", false) ?: false
+                if (updated) {
+                    loadUserProfile()
+                }
+            }
+        }
+
+        binding.profilePic.setOnClickListener {
+            val intent = Intent(requireContext(), FullScreenProfilePicActivity::class.java)
+            intent.putExtra("profile_image_base64", lastLoadedImageBase64)
+            fullscreenPicLauncher.launch(intent)
+        }
+
+
         return root
     }
 
@@ -83,26 +109,27 @@ class ProfileFragment : Fragment() {
             if (userData != null) {
                 binding.tvFullname.text = userData.getAsString("fullname") ?: "No Name"
 
-                firestoreHelper.getProfileImage(username!!) { result ->
-                    result.onSuccess { imageBlob ->
-                        if (imageBlob != null && imageBlob.isNotEmpty()) {
-                            val bitmap = BitmapFactory.decodeByteArray(imageBlob, 0, imageBlob.size)
-                            if (bitmap != null) {
-                                binding.profilePic.setImageBitmap(bitmap)
-                            } else {
-                                Log.e("ProfileFragment", "Bitmap decoding failed")
-                                binding.profilePic.setImageResource(R.drawable.default_background_image)
-                            }
+                val imageBase64 = userData.getAsString("profile_image")
+                if (!imageBase64.isNullOrEmpty()) {
+                    try {
+                        val imageBytes = android.util.Base64.decode(imageBase64, android.util.Base64.DEFAULT)
+                        val Bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                            .scale(500, 500)
+                        if (Bitmap != null) {
+                            binding.profilePic.setImageBitmap(Bitmap)
                         } else {
-                            Log.w("ProfileFragment", "Image blob empty or null, using default image")
+                            Log.e("ProfileFragment", "Bitmap decoding failed")
                             binding.profilePic.setImageResource(R.drawable.default_background_image)
                         }
-                    }.onFailure { e ->
-                        Log.e("ProfileFragment", "Failed to load profile image", e)
-                        Toast.makeText(requireContext(), "Failed to load profile image: ${e.message}", Toast.LENGTH_SHORT).show()
+                    } catch (e: Exception) {
+                        Log.e("ProfileFragment", "Error decoding Base64 image", e)
                         binding.profilePic.setImageResource(R.drawable.default_background_image)
                     }
+                } else {
+                    Log.w("ProfileFragment", "No profile_image found")
+                    binding.profilePic.setImageResource(R.drawable.default_background_image)
                 }
+
             } else {
                 Toast.makeText(requireContext(), "No user data found", Toast.LENGTH_SHORT).show()
                 binding.profilePic.setImageResource(R.drawable.default_background_image)
