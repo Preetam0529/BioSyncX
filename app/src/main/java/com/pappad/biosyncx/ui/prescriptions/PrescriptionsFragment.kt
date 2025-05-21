@@ -15,13 +15,17 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.pappad.biosyncx.*
 import androidx.lifecycle.ViewModelProvider
+import com.pappad.biosyncx.UsernameHelper
+
 
 class PrescriptionsFragment : Fragment() {
     private lateinit var viewModel: PrescriptionsViewModel
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: PrescriptionsAdapter
     private lateinit var firestoreHelper: FirestoreHelper
-    private lateinit var prefsHelper: UserPreferencesHelper
+    private val username = UsernameHelper.currentUsername
+    val userName = username ?: "defaultUsername"
+
 
     private val PICK_IMAGE = 100
 
@@ -34,12 +38,8 @@ class PrescriptionsFragment : Fragment() {
         // Initialize FirestoreHelper
         firestoreHelper = FirestoreHelper(requireContext())
 
-        // Initialize PreferencesHelper to get current username
-        prefsHelper = UserPreferencesHelper(requireContext())
-        val username = prefsHelper.getUsername() ?: ""
-
         // If no username is stored, show a message and return
-        if (username.isEmpty()) {
+        if (userName.isEmpty()) {
             Toast.makeText(requireContext(), "Please log in first", Toast.LENGTH_LONG).show()
             // Optionally navigate to login screen
             return view
@@ -47,7 +47,7 @@ class PrescriptionsFragment : Fragment() {
 
         // Set up ViewModel with FirestoreHelper and username
         viewModel = ViewModelProvider(this,
-            PrescriptionsViewModelFactory(firestoreHelper, username)
+            PrescriptionsViewModelFactory(firestoreHelper, userName.toString())
         ).get(PrescriptionsViewModel::class.java)
 
         // Set up RecyclerView
@@ -55,7 +55,7 @@ class PrescriptionsFragment : Fragment() {
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
         // Initialize adapter with FirestoreHelper and username
-        adapter = PrescriptionsAdapter(viewModel, firestoreHelper, username)
+        adapter = PrescriptionsAdapter(viewModel, firestoreHelper, userName.toString())
         recyclerView.adapter = adapter
 
         // Load prescriptions when fragment is created
