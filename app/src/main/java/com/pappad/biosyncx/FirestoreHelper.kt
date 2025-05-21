@@ -200,17 +200,19 @@ class FirestoreHelper(context: Context) {
     }
 
     // Insert Profile Data
-    fun insertProfileData(username: String, fullName: String, profileImage: ByteArray?): Boolean {
+    fun insertProfileData(username: String, fullName: String, profileImageUri: String?): Boolean {
         val data = hashMapOf<String, Any>(
             "fullname" to fullName,
             "username" to username
         )
-        // Only add profile_image to the map if it's not null
-        profileImage?.let {
+
+        profileImageUri?.let {
             data["profile_image"] = it
         }
+
         return insertOrUpdateBasicInfo(username, data)
     }
+
 
     // Insert a new prescription
     fun insertPrescription(
@@ -417,19 +419,41 @@ class FirestoreHelper(context: Context) {
         }
     }
 
-    fun getProfileImage(username: String, callback: (ByteArray?) -> Unit) {
+    fun getProfileImage(username: String, callback: (Result<ByteArray?>) -> Unit) {
         usersCollection.document(username)
             .collection("basicInfo").document("profile")
             .get()
             .addOnSuccessListener { document ->
                 if (document != null && document.exists()) {
-                    val imageBytes = document.getBlob("profile_image")?.toBytes()
-                    callback(imageBytes)
+                    val field = document.get("profile_image")
+                    val imageBytes = when (field) {
+                        is com.google.firebase.firestore.Blob -> field.toBytes()
+                        is String -> {
+                            // If you store image as URL or base64 string, handle accordingly
+                            // For example, if base64:
+                            // Base64.decode(field, Base64.DEFAULT)
+                            // Or if URL, you may want to load it asynchronously elsewhere
+                            null
+                        }
+                        null -> null
+                        else -> {
+                            // Unexpected type, log and treat as null
+                            Log.w("FirestoreHelper", "profile_image field is of unexpected type: ${field.javaClass.simpleName}")
+                            null
+                        }
+                    }
+                    callback(Result.success(imageBytes))
                 } else {
-                    callback(null)
+                    callback(Result.success(null))  // Document missing
                 }
             }
+            .addOnFailureListener { exception ->
+                callback(Result.failure(exception))
+            }
     }
+
+
+
 
     // Get all prescriptions for a user
     fun getUserPrescriptions(username: String, callback: (List<String>) -> Unit) {

@@ -12,7 +12,7 @@ import com.pappad.biosyncx.R
 class ProfileActivity : AppCompatActivity() {
 
     private lateinit var firestoreHelper: FirestoreHelper
-    private var username: String? = null  // Changed from lateinit to nullable
+    private var username: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,51 +20,58 @@ class ProfileActivity : AppCompatActivity() {
 
         firestoreHelper = FirestoreHelper(this)
         username = intent.getStringExtra("username")
+
         if (username.isNullOrEmpty()) {
             Toast.makeText(this, "Error: Username not found!", Toast.LENGTH_LONG).show()
             finish()
             return
         }
 
-        // Get user data from Firestore
+        val profileImageView = findViewById<ImageView>(R.id.ivProfilePic)
+
         firestoreHelper.getUserData(username!!) { userData ->
             if (userData != null) {
-                // Retrieve and set profile image
-                firestoreHelper.getProfileImage(username!!) { imageBytes ->
-                    val profileImageView = findViewById<ImageView>(R.id.ivProfilePic)
-                    if (imageBytes != null) {
-                        val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
-                        profileImageView.setImageBitmap(bitmap)
-                    } else {
+
+                firestoreHelper.getProfileImage(username!!) { result ->
+                    result.onSuccess { imageBytes ->
+                        if (imageBytes != null) {
+                            val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                            profileImageView.setImageBitmap(bitmap)
+                        } else {
+                            profileImageView.setImageResource(R.drawable.default_background_image)
+                        }
+                    }.onFailure { e ->
+                        Toast.makeText(this, "Failed to load profile image: ${e.message}", Toast.LENGTH_SHORT).show()
                         profileImageView.setImageResource(R.drawable.default_background_image)
                     }
                 }
 
-                // Personal Information
-                findViewById<TextView>(R.id.tvUsername).text = "Username: ${userData.getAsString("username")}"
-                findViewById<TextView>(R.id.tvName).text = "Full Name: ${userData.getAsString("fullname")}"
-                findViewById<TextView>(R.id.tvEmail).text = "Email: ${userData.getAsString("email")}"
-                findViewById<TextView>(R.id.tvAge).text = "Age: ${userData.getAsString("age")}"
-                findViewById<TextView>(R.id.tvGender).text = "Gender: ${userData.getAsString("gender")}"
-                findViewById<TextView>(R.id.tvDietType).text = "Diet Type: ${userData.getAsString("diet_type")}"
+                fun safeText(value: String?) = value ?: "N/A"
 
-                // Health Data
-                findViewById<TextView>(R.id.tvHeight).text = "Height: ${userData.getAsString("height")}"
-                findViewById<TextView>(R.id.tvWeight).text = "Weight: ${userData.getAsString("weight")}"
-                findViewById<TextView>(R.id.tvBmi).text = "BMI: ${userData.getAsString("bmi")}"
-                findViewById<TextView>(R.id.tvBP).text = "Blood Pressure: ${userData.getAsString("bp")}"
-                findViewById<TextView>(R.id.tvHR).text = "Heart Rate: ${userData.getAsString("hr")}"
-                findViewById<TextView>(R.id.tvBS).text = "Blood Sugar: ${userData.getAsString("bs")}"
-                findViewById<TextView>(R.id.tvOS).text = "Oxygen Saturation: ${userData.getAsString("os")}"
-                findViewById<TextView>(R.id.tvPA).text = "Physical Activity: ${userData.getAsString("physical_activity")}"
-                findViewById<TextView>(R.id.tvSH).text = "Sleep Hours: ${userData.getAsString("sleep_hours")}"
-                findViewById<TextView>(R.id.tvBT).text = "Body Temperature: ${userData.getAsString("bt")}"
-                findViewById<TextView>(R.id.tvCH).text = "Cholesterol: ${userData.getAsString("cholesterol")}"
-                findViewById<TextView>(R.id.tvStress).text = "Stress Level: ${userData.getAsString("stress")}"
-                findViewById<TextView>(R.id.tvSmokeDrink).text = "Smoke/Drink: ${userData.getAsString("smoke")}, ${userData.getAsString("drink")}"
-                findViewById<TextView>(R.id.tvPreExistingConditions).text = "Preexisting Conditions: ${userData.getAsString("preexisting_conditions")}"
-                findViewById<TextView>(R.id.tvFamilyHistory).text = "Family History: ${userData.getAsString("family_history")}"
-                findViewById<TextView>(R.id.tvRecentIllness).text = "Recent Illness: ${userData.getAsString("recent_illness")}"
+                findViewById<TextView>(R.id.tvUsername).text = "Username: ${safeText(userData.getAsString("username"))}"
+                findViewById<TextView>(R.id.tvFullname).text = "Full Name: ${safeText(userData.getAsString("fullname"))}"
+                findViewById<TextView>(R.id.tvEmail).text = "Email: ${safeText(userData.getAsString("email"))}"
+                findViewById<TextView>(R.id.tvAge).text = "Age: ${safeText(userData.getAsString("age"))}"
+                findViewById<TextView>(R.id.tvGender).text = "Gender: ${safeText(userData.getAsString("gender"))}"
+                findViewById<TextView>(R.id.tvDietType).text = "Diet Type: ${safeText(userData.getAsString("diet_type"))}"
+
+                findViewById<TextView>(R.id.tvHeight).text = "Height: ${safeText(userData.getAsString("height"))}"
+                findViewById<TextView>(R.id.tvWeight).text = "Weight: ${safeText(userData.getAsString("weight"))}"
+                findViewById<TextView>(R.id.tvBmi).text = "BMI: ${safeText(userData.getAsString("bmi"))}"
+                findViewById<TextView>(R.id.tvBP).text = "Blood Pressure: ${safeText(userData.getAsString("bp"))}"
+                findViewById<TextView>(R.id.tvHR).text = "Heart Rate: ${safeText(userData.getAsString("hr"))}"
+                findViewById<TextView>(R.id.tvBS).text = "Blood Sugar: ${safeText(userData.getAsString("bs"))}"
+                findViewById<TextView>(R.id.tvOS).text = "Oxygen Saturation: ${safeText(userData.getAsString("os"))}"
+                findViewById<TextView>(R.id.tvPA).text = "Physical Activity: ${safeText(userData.getAsString("physical_activity"))}"
+                findViewById<TextView>(R.id.tvSH).text = "Sleep Hours: ${safeText(userData.getAsString("sleep_hours"))}"
+                findViewById<TextView>(R.id.tvBT).text = "Body Temperature: ${safeText(userData.getAsString("bt"))}"
+                findViewById<TextView>(R.id.tvCH).text = "Cholesterol: ${safeText(userData.getAsString("cholesterol"))}"
+                findViewById<TextView>(R.id.tvStress).text = "Stress Level: ${safeText(userData.getAsString("stress"))}"
+                findViewById<TextView>(R.id.tvSmokeDrink).text = "Smoke/Drink: ${safeText(userData.getAsString("smoke"))}, ${safeText(userData.getAsString("drink"))}"
+                findViewById<TextView>(R.id.tvPreExistingConditions).text = "Preexisting Conditions: ${safeText(userData.getAsString("preexisting_conditions"))}"
+                findViewById<TextView>(R.id.tvFamilyHistory).text = "Family History: ${safeText(userData.getAsString("family_history"))}"
+                findViewById<TextView>(R.id.tvRecentIllness).text = "Recent Illness: ${safeText(userData.getAsString("recent_illness"))}"
+
             } else {
                 Toast.makeText(this, "No data found", Toast.LENGTH_SHORT).show()
             }
