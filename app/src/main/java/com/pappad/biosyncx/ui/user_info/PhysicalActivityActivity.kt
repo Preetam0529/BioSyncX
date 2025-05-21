@@ -24,7 +24,7 @@ class PhysicalActivityActivity : AppCompatActivity() {
         firestoreHelper = FirestoreHelper(this)
 
         val bpStatusOptions: RadioGroup = findViewById(R.id.bpStatusOptions)
-        val submitButton: Button = findViewById(R.id.submitSL)
+        val submitButton: Button = findViewById(R.id.submitPA)
 
         submitButton.setOnClickListener {
             val selectedId = bpStatusOptions.checkedRadioButtonId

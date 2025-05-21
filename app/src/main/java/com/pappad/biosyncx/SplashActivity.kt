@@ -8,10 +8,17 @@ import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.ui.prescriptions.PrescriptionsFragment
 import com.pappad.biosyncx.ui.user_info.AgeSelectActivity
 import com.pappad.biosyncx.ui.user_info.BloodPressureActivity
+import com.pappad.biosyncx.ui.user_info.HeartRateActivity
 import com.pappad.biosyncx.ui.user_info.NameActivity
+import com.pappad.biosyncx.ui.user_info.OxygenSaturationActivity
+import com.pappad.biosyncx.ui.user_info.PhysicalActivityActivity
 import com.pappad.biosyncx.ui.user_info.PreexistingConditionsActivity
 import com.pappad.biosyncx.ui.user_info.RecentIllnessActivity
+import com.pappad.biosyncx.ui.user_info.RespiratoryIssuesActivity
+import com.pappad.biosyncx.ui.user_info.SleepHoursActivity
+import com.pappad.biosyncx.ui.user_info.SmokeDrinkActivity
 import com.pappad.biosyncx.ui.user_info.StressLevelActivity
+import java.util.jar.Attributes
 
 class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +27,7 @@ class SplashActivity : AppCompatActivity() {
 
         supportActionBar?.hide()
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, LoginActivity::class.java)
+            val intent = Intent(this, HeartRateActivity::class.java)
             startActivity(intent)
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
             finish()

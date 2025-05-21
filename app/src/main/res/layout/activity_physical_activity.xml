@@ -1,105 +1,127 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@drawable/app_background">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/app_background"
+    android:fillViewport="true">
 
-    <!-- Header Title -->
-    <TextView
-        android:id="@+id/headerTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text=" Physical Activity"
-        android:textSize="28sp"
-        android:textColor="@color/black"
-        android:fontFamily="sans-serif-medium"
-        android:layout_gravity="center"
-        android:layout_marginTop="40dp" />
-
-    <!-- BP Image -->
-    <ImageView
-        android:id="@+id/bpImage"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/icon_physical_activity"
-        android:layout_gravity="center"
-        android:layout_marginTop="20dp"
-        android:contentDescription="physical activity Icon" />
-
-    <!-- BP Level Selection -->
-    <TextView
-        android:id="@+id/statusTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Choose Status of your Physical Activity"
-        android:textSize="20sp"
-        android:textColor="@color/black"
-        android:layout_gravity="center"
-        android:layout_marginTop="20dp" />
-
-    <RadioGroup
-        android:id="@+id/bpStatusOptions"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_gravity="center"
-        android:layout_marginTop="8dp">
-
-        <RadioButton
-            android:id="@+id/bpSedentary"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@drawable/custom_radio_button"
-            android:padding="8dp"
-            android:text="Sedentary"
-            android:textSize="18sp" />
-
-        <RadioButton
-            android:id="@+id/bpLow"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/custom_radio_button"
-            android:padding="8dp"
-            android:text="Low"
-            android:textSize="18sp" />
-
-        <RadioButton
-            android:id="@+id/bpModerate"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:text="Moderate"
-            android:textSize="18sp"
-            android:layout_marginTop="15dp"
-            android:background="@drawable/custom_radio_button"
-            android:padding="8dp" />
-
-        <RadioButton
-            android:id="@+id/bpHigh"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:text="High"
-            android:background="@drawable/custom_radio_button"
-            android:layout_marginTop="15dp"
-            android:textSize="18sp"
-            android:padding="8dp" />
-    </RadioGroup>
-
-    <!-- Submit Button -->
-    <Button
-        android:id="@+id/submitSL"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:backgroundTint="@color/black"
-        android:padding="10dp"
-        android:layout_marginTop="80dp"
-        android:text="Submit"
-        android:textColor="@color/white"
-        android:textSize="20sp" />
+        android:padding="16dp">
 
-</LinearLayout>
+        <!-- Header Title -->
+        <TextView
+            android:id="@+id/headerTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Physical Activity"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:fontFamily="sans-serif-medium"
+            android:textAlignment="center"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="40dp" />
+
+        <!-- Image -->
+        <ImageView
+            android:id="@+id/bpImage"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@drawable/icon_physical_activity"
+            android:contentDescription="Physical activity icon"
+            app:layout_constraintTop_toBottomOf="@id/headerTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="20dp" />
+
+        <!-- Status Title -->
+        <TextView
+            android:id="@+id/statusTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Choose Status of your Physical Activity"
+            android:textSize="20sp"
+            android:textColor="@color/black"
+            android:textAlignment="center"
+            app:layout_constraintTop_toBottomOf="@id/bpImage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp" />
+
+        <!-- Radio Group -->
+        <RadioGroup
+            android:id="@+id/bpStatusOptions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/statusTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <RadioButton
+                android:id="@+id/bpSedentary"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:text="Sedentary"
+                android:textSize="20sp"
+                android:background="@drawable/custom_radio_button"
+                android:padding="8dp"
+                android:layout_marginTop="10dp"
+                android:layout_gravity="center"/>
+
+            <RadioButton
+                android:id="@+id/bpLow"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:text="Low"
+                android:textSize="20sp"
+                android:background="@drawable/custom_radio_button"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center"/>
+
+            <RadioButton
+                android:id="@+id/bpModerate"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:text="Moderate"
+                android:textSize="20sp"
+                android:background="@drawable/custom_radio_button"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center"/>
+
+            <RadioButton
+                android:id="@+id/bpHigh"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:text="High"
+                android:textSize="20sp"
+                android:background="@drawable/custom_radio_button"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center"/>
+        </RadioGroup>
+
+        <!-- Submit Button -->
+        <Button
+            android:id="@+id/submitPA"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Submit"
+            android:textSize="20sp"
+            android:textColor="@color/white"
+            android:background="@drawable/rounded_button"
+            android:padding="12dp"
+            app:layout_constraintTop_toBottomOf="@id/bpStatusOptions"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="24dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
