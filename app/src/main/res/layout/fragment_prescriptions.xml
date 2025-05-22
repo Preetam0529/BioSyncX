@@ -20,18 +20,15 @@
         android:scaleType="centerCrop"
         android:contentDescription="Prescription Header Image"/>
 
-    <!-- Upload Prescription -->
     <Button
         android:id="@+id/btnUploadPrescription"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Upload Prescription"
+        android:textSize="20sp"
+        android:layout_gravity="center"
         android:layout_marginTop="90dp"/>
 
-    <!-- Save Prescription -->
-
-
-    <!-- List of Saved Prescriptions -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewPrescriptions"
         android:layout_width="match_parent"

@@ -8,6 +8,13 @@ import androidx.appcompat.app.AppCompatActivity
 import com.pappad.biosyncx.ui.prescriptions.PrescriptionsFragment
 import com.pappad.biosyncx.ui.user_info.AgeSelectActivity
 import com.pappad.biosyncx.ui.user_info.BloodPressureActivity
+import com.pappad.biosyncx.ui.user_info.BloodSugarActivity
+import com.pappad.biosyncx.ui.user_info.BmiActivity
+import com.pappad.biosyncx.ui.user_info.BodyTempActivity
+import com.pappad.biosyncx.ui.user_info.CholesterolActivity
+import com.pappad.biosyncx.ui.user_info.DietTypeActivity
+import com.pappad.biosyncx.ui.user_info.FamilyHistoryActivity
+import com.pappad.biosyncx.ui.user_info.FatigueActivity
 import com.pappad.biosyncx.ui.user_info.HeartRateActivity
 import com.pappad.biosyncx.ui.user_info.NameActivity
 import com.pappad.biosyncx.ui.user_info.OxygenSaturationActivity

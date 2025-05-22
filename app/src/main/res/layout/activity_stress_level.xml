@@ -11,9 +11,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- Header Title -->
-
-        <!-- Stress Icon -->
         <TextView
             android:id="@+id/headerTitle"
             android:layout_width="wrap_content"
@@ -70,10 +67,9 @@
 
         <Button
             android:id="@+id/submitSL"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/rounded_button"
-            android:padding="14dp"
             android:text="Submit"
             android:textColor="@color/white"
             android:textSize="20sp"

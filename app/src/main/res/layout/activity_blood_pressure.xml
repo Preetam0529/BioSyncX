@@ -1,99 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/constraintLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/app_background"
-    android:padding="16dp">
+    android:fillViewport="true"
+    android:padding="20dp">
 
-    <!-- Heading Title -->
-    <TextView
-        android:id="@+id/headerTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Blood Pressure Level"
-        android:textColor="@color/black"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="60dp" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <!-- Blood Pressure Icon -->
-    <ImageView
-        android:id="@+id/bpImage"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_marginTop="40dp"
-        android:contentDescription="Blood Pressure Icon"
-        android:src="@drawable/icon_blood_pressure"
-        app:layout_constraintTop_toBottomOf="@id/headerTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        <!-- Heading Title -->
+        <TextView
+            android:id="@+id/headerTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Blood Pressure Level"
+            android:textColor="@color/black"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="60dp" />
 
-    <!-- Status Title -->
-    <TextView
-        android:id="@+id/statusTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Enter Systolic and Diastolic Pressure"
-        android:textColor="@color/black"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/bpImage"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="30dp" />
+        <!-- Blood Pressure Icon -->
+        <ImageView
+            android:id="@+id/bpImage"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="40dp"
+            android:contentDescription="Blood Pressure Icon"
+            android:src="@drawable/icon_blood_pressure"
+            app:layout_constraintTop_toBottomOf="@id/headerTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Systolic Pressure Input -->
-    <EditText
-        android:id="@+id/systolicInput"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:hint="Systolic (e.g., 120)"
-        android:inputType="number"
-        android:padding="10dp"
-        android:background="@drawable/rounded_button"
-        android:textSize="18sp"
-        app:layout_constraintTop_toBottomOf="@id/statusTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp" />
+        <!-- Status Title -->
+        <TextView
+            android:id="@+id/statusTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter Systolic and Diastolic Pressure"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@id/bpImage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="30dp" />
 
-    <!-- Diastolic Pressure Input -->
-    <EditText
-        android:id="@+id/diastolicInput"
-        android:layout_width="350dp"
-        android:layout_height="wrap_content"
-        android:hint="Diastolic (e.g., 80)"
-        android:inputType="number"
-        android:padding="10dp"
-        android:background="@drawable/rounded_button"
-        android:textSize="18sp"
-        app:layout_constraintTop_toBottomOf="@id/systolicInput"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        <!-- Systolic Pressure Input -->
+        <EditText
+            android:id="@+id/systolicInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Systolic (e.g., 120)"
+            android:inputType="number"
+            android:padding="10dp"
+            android:background="@drawable/rounded_button"
+            android:textSize="18sp"
+            app:layout_constraintTop_toBottomOf="@id/statusTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="24dp" />
 
-    <!-- Submit Button -->
-    <Button
-        android:id="@+id/submitBP"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:background="@drawable/rounded_button"
-        android:backgroundTint="@color/black"
-        android:padding="10dp"
-        android:text="Submit"
-        android:textColor="@color/white"
-        android:textSize="20sp"
-        app:layout_constraintTop_toBottomOf="@id/diastolicInput"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginTop="80dp"
-        android:layout_marginBottom="100dp" />
+        <!-- Diastolic Pressure Input -->
+        <EditText
+            android:id="@+id/diastolicInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Diastolic (e.g., 80)"
+            android:inputType="number"
+            android:padding="10dp"
+            android:background="@drawable/rounded_button"
+            android:textSize="18sp"
+            app:layout_constraintTop_toBottomOf="@id/systolicInput"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="16dp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Submit Button -->
+        <Button
+            android:id="@+id/submitBP"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_button"
+            android:text="Submit"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@id/diastolicInput"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="80dp"
+            android:layout_marginBottom="100dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

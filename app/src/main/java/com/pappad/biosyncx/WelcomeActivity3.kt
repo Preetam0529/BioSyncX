@@ -9,6 +9,8 @@ class WelcomeActivity3 : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome3)
+        supportActionBar?.hide()
+
 
         val nextButton: Button = findViewById(R.id.btnGetStarted) // Ensure this ID exists in activity_welcome1.xml
         nextButton.setOnClickListener {
